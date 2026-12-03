@@ -11,8 +11,9 @@ by row leaks near-identical frames across train/val/test. This script groups fra
    >= `frame_threshold` AND its mean-embedding cosine >= `frame_match_min_centroid`. The
    centroid floor stops a single black frame or channel logo from chaining unrelated
    creatives together.
-3. Non-ad frames: one group per channel (or per source video, `non_ad_group_by`), since
-   recordings of the same channel share sets, hosts and logos.
+3. Non-ad frames: one group per source video (default) or per channel (`non_ad_group_by`).
+   Per-channel is stricter (same sets, hosts and logos) but leaves only one group per
+   channel, too few for a 70/15/15 group split.
 
 Ad groups larger than `max_frames_per_creative` are trimmed to evenly-spaced survivors; the
 rest are moved (never deleted) to result/capped/ with a manifest. Writes result/groups.csv.

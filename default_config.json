@@ -41,7 +41,7 @@
     "centroid_threshold": 0.85,
     "frame_threshold": 0.90,
     "frame_match_min_centroid": 0.45,
-    "non_ad_group_by": "channel",
+    "non_ad_group_by": "video",
     "batch_size": 32
   },
   "tv_channels_mapping": {
